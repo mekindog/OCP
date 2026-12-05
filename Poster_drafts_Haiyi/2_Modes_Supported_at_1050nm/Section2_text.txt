@@ -1,0 +1,23 @@
+POSTER SECTION 2 - MODES SUPPORTED AT 1050 nm
+Draft by Haiyi Li, 5 Dec 2026
+
+Figure: Fig2_LP_mode_effective_index.png  (5.4 x 3.4 in; made by make_fig2_mode_neff.py)
+  Effective index of the 6 guided LP modes between n2 and n1; LP11 (the mode analysed in
+  sections 4 and 5) in orange.
+
+Method (one line):
+  LP equation J_l(pa)/[pa J_(l+1)(pa)] = K_l(qa)/[qa K_(l+1)(qa)], (pa)^2 + (qa)^2 = V^2,
+  solved with Brent's method between Bessel-function zeros.
+
+Mode table:
+  LP mode | vector modes      | pa    | n_eff
+  LP01    | HE11              | 2.040 | 1.518735
+  LP11    | TE01, TM01, HE21  | 3.234 | 1.516821
+  LP21    | EH11, HE31        | 4.304 | 1.514363
+  LP02    | HE12              | 4.589 | 1.513590
+  LP31    | EH21, HE41        | 5.294 | 1.511466
+  LP12    | TE02, TM02, HE22  | 5.642 | 1.510304
+
+Text (bullet points):
+  - 6 LP modes (11 vector modes) are guided; all have n2 < n_eff < n1.
+  - Solving the HE/EH/TE/TM equations separately gives the same pa -> degeneracy confirmed numerically.

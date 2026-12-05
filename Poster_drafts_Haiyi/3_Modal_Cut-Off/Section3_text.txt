@@ -1,0 +1,18 @@
+POSTER SECTION 3 - MODAL CUT-OFF
+Draft by Haiyi Li, 5 Dec 2026
+
+Figure: Fig3_b_vs_V_mode_cutoff.png  (5.0 x 3.4 in; made by make_fig3_cutoff.py)
+  b = 1 - (pa/V)^2 versus V for each LP mode. Dotted line: our fibre at 1050 nm (V = 5.73).
+  Grey band "SM": single-mode region V < 2.405. Dashed grey: LP41, not guided at 1050 nm.
+
+Cut-off table (LP_lj appears when V passes the j-th zero of J_(l-1); LP01 has no cut-off):
+  Mode              | cut-off V | cut-off wavelength (nm)
+  LP11              | 2.405     | 2501
+  LP21, LP02        | 3.832     | 1570
+  LP31              | 5.136     | 1171
+  LP12              | 5.520     | 1090
+  LP41 (not guided) | 6.380     | 943
+
+Text (bullet points):
+  - Single-mode only for wavelengths above 2.5 um.
+  - LP12 is only just guided at 1050 nm (b = 0.03); LP41 would appear below 943 nm.

@@ -1,0 +1,14 @@
+POSTER SECTION 1 - FIBRE PARAMETERS
+Draft by Haiyi Li, 5 Dec 2026
+
+Figure: Fig1_refractive_index_profile.png  (3.6 x 3.3 in at print size; made by make_fig1_index_profile.py)
+  Step-index profile: core n1 = 1.52 for |r| < a, cladding n2 = 1.51, core diameter 2a = 11 um.
+
+Parameter table:
+  n1   | n2   | a      | lambda
+  1.52 | 1.51 | 5.5 um | 1050 nm
+
+Text (bullet points):
+  - NA = sqrt(n1^2 - n2^2) = 0.174 (acceptance half-angle ~ 10 deg)
+  - V = k0 * a * NA = 5.73 > 2.405  ->  multimode fibre
+  - Delta n = 0.01: weakly guiding, so n1 ~ n2 holds and LP modes are used (Lecture 3, p.13-15)

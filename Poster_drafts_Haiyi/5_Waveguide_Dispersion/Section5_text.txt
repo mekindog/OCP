@@ -1,0 +1,19 @@
+POSTER SECTION 5 - WAVEGUIDE DISPERSION
+Draft by Haiyi Li, 5 Dec 2026
+
+Figure: Fig5_waveguide_dispersion_LP01_LP11.png  (7.0 x 4.3 in; made by make_fig5_waveguide_dispersion.py)
+  D_w of LP01 (blue) and LP11 (orange, dashed) from 950 to 1800 nm;
+  telecom O-band and C-band shaded; dotted line = 1050 nm.
+
+Method (one line):
+  D_w = -(lambda/c) d2(n_eff)/d(lambda)^2, central differences with h = 5 nm
+  (same result for h = 1-20 nm); n1, n2 fixed (Lecture 6, slides 22-23).
+
+Text (bullet points):
+  - LP11: D_w = +7.07 ps/(nm km) at 1050 nm (LP01: +3.44).
+  - LP11's D_w crosses zero near 1486 nm, between the O- and C-bands.
+  - Modes near cut-off have much larger |D_w| (LP12: -234 ps/(nm km)), since more power is in the cladding.
+
+Optional line for Conclusions:
+  Being multimode, the fibre's bandwidth is limited mainly by intermodal dispersion rather than
+  by the small waveguide dispersion of each mode.
