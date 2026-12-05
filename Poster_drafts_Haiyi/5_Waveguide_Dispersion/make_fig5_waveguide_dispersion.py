@@ -4,6 +4,7 @@ Group J - Optical Communications project. Draft by Haiyi Li, 5 Dec 2026.
 Run: python make_fig5_waveguide_dispersion.py   (needs numpy, scipy, matplotlib; uses academic_style if found)
 """
 
+
 import sys
 from pathlib import Path
 import numpy as np
@@ -19,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 # Group plotting style: look for the academic_style folder in the
 # parent folders (repository root). Fall back to plain matplotlib.
 # ---------------------------------------------------------------
-for parent in HERE.parents:
+for parent in HERE.parents: 
     if (parent / "academic_style").is_dir():
         sys.path.insert(0, str(parent))
         break
