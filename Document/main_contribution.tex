@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page layout ----------
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[compact]{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=*}
+
+% Shorter spacing around equations to save space
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt}
+  \setlength{\belowdisplayskip}{4pt}
+  \setlength{\abovedisplayshortskip}{2pt}
+  \setlength{\belowdisplayshortskip}{2pt}}
+
+% ---------- Running header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+%\lhead{\small Optical Communications Project 2026--27}
+\rhead{\small Group J -- Methods Document}
+\cfoot{\small \thepage\ / 2}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ---------- Title block ----------
+\begin{center}
+  {\large\bfseries Optical Communications Physics Project: Methods}\\[3pt]
+  \small Group J: Ekin Dogan (CID 06112578), Haiyi Li (CID 06085832), Yuetong Zhu (CID 06084350)\\[2pt]
+  \small Fibre: $n_1 = 1.52$, $n_2 = 1.51$, $a = \SI{5.5}{\micro\metre}$, $\lambda = \SI{1050}{\nano\metre}$.
+  All calculations were performed in Python.
+\end{center}
+\vspace{-6pt}
+
+% =====================================================
+\section{V-parameter}
+The normalised frequency was calculated as
+\begin{equation}
+  V = k_0 a \sqrt{n_1^2 - n_2^2}, \qquad k_0 = \frac{2\pi}{\lambda},
+\end{equation}
+where $k_0$ is the free space wavenumber, $\lambda$ is the wavelength, $a$ is the core radius and $n_1$, $n_2$ are the core and cladding refractive indices.
+The specified fibre parameters give $V = 5.729$.
+
+% =====================================================
+\section{Choice of mode}
+The core and cladding refractive indices are close, so the weak guidance approximation and the linearly polarised (LP) modes were used.
+As a check, the exact characteristic equations for the $\{\mathrm{TE},\mathrm{TM},\mathrm{EH},\mathrm{HE}\}$ modes were also solved,
+and the solutions reproduced the expected near-degeneracies
+(e.g.\ $\mathrm{TE}_{01}$, $\mathrm{TM}_{01}$, $\mathrm{HE}_{21} \rightarrow \mathrm{LP}_{11}$).
+
+% =====================================================
+\section{Guided modes, propagation constants and effective indices}
+The LP characteristic equation is 
+\begin{equation}
+  \frac{J_l(pa)}{pa\,J_{l+1}(pa)} = \frac{K_l(qa)}{qa\,K_{l+1}(qa)},
+  \qquad qa = \sqrt{V^2-(pa)^2},
+  \qquad  (0<qa<V)
+  \label{eq:char}
+\end{equation}
+where $p$ and $q$ are the core and cladding transverse wavenumbers, 
+$l$ is the azimuthal mode number,
+$J_l$ is the Bessel function of $1^{\rm{st}}$ kind and $K_l$ is the modified Bessel function of $2^{\rm{nd}}$ kind.
+
+
+Roots of Eq.~\eqref{eq:char} were found numerically using the SciPy function \texttt{optimize.root\_scalar} with Brent's root finding method (\texttt{method=`brentq'}).
+The search interval for each root was bounded by
+$J_{l-1}(pa)=0$ (or $pa=0$ and the zeros of $J_1$ for $l = 0$) and the next zero of $J_l(pa)$ or $V$, whichever is smaller.
+These zeros were computed with the SciPy function \texttt{jn\_zeros}.
+Both sides of Eq.~\eqref{eq:char} were plotted to confirm that no roots were missed.
+For each $\mathrm{LP}_{lj}$ ($j$ is the radial mode index),
+the propagation constant $\beta$ and effective index $n_{\mathrm{eff}}$ were calculated from
+\begin{equation}
+  \beta = \sqrt{k_0^2 n_1^2 - p^2}, \qquad n_\mathrm{eff} = \frac{\beta}{k_0}.
+\end{equation}
+% TODO: number of modes found
+Six LP modes are guided, and the poster focuses on $\rm{LP_{01}}$ and $\rm{LP_{11}}$ modes.
+
+% =====================================================
+\section{Electric field and intensity distribution of the $\mathrm{LP}_{11}$ mode}
+For an $x$-polarised LP mode, in the core ($r \le a$)
+\begin{equation}
+  E_x = A J_l(pr), \quad E_y = 0, \quad
+  E_z = \frac{ipA}{2\beta}\left[J_{l+1}(pr)e^{i\phi} - J_{l-1}(pr)e^{-i\phi}\right],
+\end{equation}
+and in the cladding ($r > a$)
+\begin{equation}
+  E_x = B K_l(qr), \quad E_y = 0, \quad
+  E_z = \frac{iqB}{2\beta}\left[K_{l+1}(qr)e^{i\phi} + K_{l-1}(qr)e^{-i\phi}\right],
+\end{equation}
+where $r$ is the distance from the fibre axis, $\phi$ is the azimuthal angle and $z$ is along the fibre axis.
+Each component was multiplied by $e^{il\phi-i\beta z}$ and evaluated at $z=0$.
+The core amplitude $A$ was set as 1, and continuity of $E_x$ at $r=a$ gives the cladding amplitude $B = A J_l(pa)/K_l(qa)$.
+The fields were evaluated in the transverse plane ($|x|,|y| \le 2a$) and converted to cylindrical components using $E_r = E_x\cos\phi + E_y\sin\phi$ and $E_\phi = -E_x\sin\phi + E_y\cos\phi$.
+All components were normalised to the peak transverse field. The azimuthal dependence was taken as $e^{il\phi}$, so the $\mathrm{LP}_{11}$ intensity is azimuthally symmetric.
+
+
+Under the weak guidance approximation, the intensity is
+\begin{equation}
+  I \propto |E_x|^2 + |E_y|^2,
+\end{equation}
+which reduces to $|E_x|^2$ for the $x$-polarised mode.
+It was evaluated on the same grid and normalised to its maximum.
+
+% =====================================================
+\section{Waveguide dispersion}
+The waveguide dispersion is
+\begin{equation}
+  D_w = -\frac{\lambda}{c}\left[\frac{\partial^2 n_\mathrm{eff}}{\partial \lambda^2}\right]_w,
+\end{equation}
+where $c$ is the speed of light in vacuum. 
+The indices $n_1$ and $n_2$ were held constant, so that only the waveguide contribution is considered.
+The effective index $n_\mathrm{eff}$ was obtained at neighbouring wavelengths by recomputing $V$ and solving Eq.~\eqref{eq:char},
+and the second derivative was approximated by the central difference
+\begin{equation}
+  \frac{\partial^2 n_\mathrm{eff}}{\partial \lambda^2} \approx
+  \frac{n_\mathrm{eff}(\lambda+h) - 2n_\mathrm{eff}(\lambda) + n_\mathrm{eff}(\lambda-h)}{h^2},
+\end{equation}
+where $h$ is the finite-difference step.
+The result was checked to be independent of $h$ for $h = 1$--$20\,\mathrm{nm}$, and $h=5\,\rm{nm}$ was used.
+The same procedure was applied to all six guided modes over $\lambda = 950$--$1800\,\mathrm{nm}$.
+Since $V$ decreases with increasing wavelength, a mode stops being guided once $V$ falls below its cut-off value (the lower root bound $J_{l-1}(pa) = 0$ from Section 3), so wavelengths beyond this point were excluded.
+%excluding wavelengths at which a mode is no longer guided
+
+% =====================================================
+\section{Fundamental mode: numerical results versus approximate formulae}
+The approximate normalised propagation constant $b$ and effective index of the $\rm{LP}_{01}$ mode are
+\begin{equation}
+  b \approx \left(1.1428 - \frac{0.996}{V}\right)^2, \qquad
+  n_\mathrm{eff} \approx n_2 + b\,(n_1 - n_2),
+\end{equation}
+which were compared with the numerical $n_\mathrm{eff}$ from Section 3.
+
+The fraction of power in the core was calculated numerically from the $\mathrm{LP}_{01}$ intensity as
+\begin{equation}
+  \Gamma = \frac{\int_0^{a} I(r)\, r\,\mathrm{d}r}{\int_0^{\infty} I(r)\, r\,\mathrm{d}r}.
+\end{equation}
+The integrals were evaluated using the SciPy function \texttt{quad}.
+%using the SciPy function \texttt{quad}, which implements adaptive Gauss--Kronrod quadrature.
+The numerical $\Gamma$ was compared with the approximate formula
+$\Gamma(V) \approx 1 - 1/V^2$.
+
+$\Gamma$ was also computed in the same way for all six guided modes over $\lambda = 950$--$1800\,\rm{nm}$ and compared with the approximate formula for $\rm{LP}_{01}$.
+
+% =====================================================
+%\section{Contribution statement}
+%\begin{itemize}
+%  \item \textbf{name1}:
+%  \item \textbf{name2}:
+%  \item \textbf{name3}:
+%\end{itemize}
+
+\section{Contribution statement}
+Tasks 1–4 were completed jointly by all members.
+\begin{itemize}
+  \item \textbf{Ekin Dogan}: Tasks 5 and 6, integrating the final code, poster.
+  \item \textbf{Haiyi Li}: Task 7, poster.
+  \item \textbf{Yuetong Zhu}: Task 8, integrating the final code, methods document.
+\end{itemize}
+All members contributed equally (33\% each).
+
+% =====================================================
+\section{Use of generative AI}
+We acknowledge the use of ChatGPT-6.1 Sol (OpenAI, \url{https://chatgpt.com/}) and Claude Opus 5.5 (Anthropic, \url{https://claude.ai/}) to assist with understanding the numerical methods, to revise and debug code, and to review the wording and grammar of our drafts. Specifically, it was used to point out grammatical and notation error, and where significant figures didn't match accross the poster. It was also used to fine tune the size of the figures and the font sizes to better fit the poster.
+No AI-generated content has been presented as our own work.
+All calculations and results are our own, and all AI-suggested code changes were checked and understood by the group.
+
+\end{document}
